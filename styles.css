@@ -202,12 +202,13 @@ h1, h2, h3 { margin: 0; }
   position: relative;
   aspect-ratio: 1 / 1;
   display: grid; place-items: center;
-  border-radius: 28px;
+  border-radius: 50%;
+  overflow: hidden;
   border: 3px solid var(--ink);
   background: var(--white);
   box-shadow: 8px 8px 0 var(--ink);
 }
-.hero__emblem img { width: 86%; height: auto; }
+.hero__emblem img { width: 88%; height: auto; }
 
 /* ---------- Чому ACE ---------- */
 .why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
