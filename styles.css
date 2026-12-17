@@ -509,6 +509,13 @@ h1, h2, h3 { margin: 0; }
 .form__status.is-ok { background: #eaf7ea; color: #1d6b2a; border: 2px solid #2e8b3e; }
 .form__status.is-err { background: #fff1f0; color: #b3261e; border: 2px solid #d93025; }
 
+.form__alt { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); text-align: center; }
+.form__alt p { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.btn--outline { background: var(--white); color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 16px; }
+.btn--outline:hover { background: var(--paper); }
+.btn--outline svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn--outline svg .fill { fill: var(--ink); stroke: none; }
+
 /* ---------- Футер ---------- */
 .footer { background: var(--ink); color: var(--white); padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.08); }
 .footer__inner { display: grid; gap: 22px; justify-items: start; }
