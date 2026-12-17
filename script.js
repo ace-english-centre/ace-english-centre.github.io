@@ -6,7 +6,7 @@ const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzWE0NDRKLMn_GP5qE-c
 
   /* ---------- Липка кнопка «Записатися» (мобільний) ---------- */
   const sticky = document.getElementById('sticky-cta');
-  const heroCta = document.getElementById('hero-cta');
+  const hero = document.querySelector('.hero'); // кнопка з'являється лише після першого екрана
   const formSection = document.getElementById('form');
   if (sticky && 'IntersectionObserver' in window) {
     const visible = new Set();
@@ -15,12 +15,14 @@ const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzWE0NDRKLMn_GP5qE-c
         if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target);
       });
       sticky.classList.toggle('is-hidden', visible.size > 0);
-    }, { threshold: 0.05 });
-    if (heroCta) io.observe(heroCta);
+    }, { threshold: 0 });
+    if (hero) io.observe(hero);
     if (formSection) io.observe(formSection);
     // унизу сторінки кнопка ховається, щоб не перекривати футер
     const footer = document.querySelector('.footer');
     if (footer) io.observe(footer);
+  } else if (sticky) {
+    sticky.classList.remove('is-hidden'); // старі браузери без IntersectionObserver
   }
 
   // Логотип у шапці — плавно на самий верх сторінки
@@ -126,9 +128,11 @@ const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzWE0NDRKLMn_GP5qE-c
   // Маска +380 XX XXX XX XX
   function phoneDigits(value) {
     let d = String(value).replace(/\D/g, '');
+    if (d.startsWith('380')) d = d.slice(3);      // «+380 », що підставляється саме
+    // людина ввела/вставила номер повністю (+380…, 380…, 8 0…, 0…) — прибираємо повтор коду
     if (d.startsWith('380')) d = d.slice(3);
     else if (d.startsWith('80')) d = d.slice(2);
-    if (d.startsWith('0')) d = d.slice(1); // «+380 067…» або «067…» → без нуля
+    if (d.startsWith('0')) d = d.slice(1);
     return d.slice(0, 9); // 9 цифр після +380
   }
   function formatPhone(d) {
@@ -146,8 +150,17 @@ const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzWE0NDRKLMn_GP5qE-c
     if (phoneDigits(phoneInput.value).length === 0) phoneInput.value = '';
   });
   phoneInput.addEventListener('input', function () {
+    // зберігаємо позицію курсора, щоб можна було виправити цифру в середині номера
+    const pos = phoneInput.selectionStart;
+    const digitsBefore = String(phoneInput.value.slice(0, pos)).replace(/\D/g, '').length;
     const d = phoneDigits(phoneInput.value);
     phoneInput.value = d.length ? formatPhone(d) : '+380 ';
+    if (document.activeElement === phoneInput && pos !== phoneInput.value.length) {
+      let seen = 0, i = 0;
+      const v = phoneInput.value;
+      for (; i < v.length && seen < digitsBefore; i++) if (/\d/.test(v[i])) seen++;
+      phoneInput.setSelectionRange(Math.max(i, 5), Math.max(i, 5));
+    }
     if (fieldOf(phoneInput).classList.contains('is-invalid')) validatePhone();
   });
 

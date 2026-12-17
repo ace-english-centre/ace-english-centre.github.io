@@ -21,7 +21,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 12px);
+  scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top) + 12px);
+  background: var(--white);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -33,6 +34,7 @@ body {
   color: var(--ink);
   background: var(--white);
   overflow-x: hidden;
+  padding-top: calc(var(--header-h) + env(safe-area-inset-top));
 }
 
 img { display: block; max-width: 100%; height: auto; }
@@ -97,12 +99,17 @@ h1, h2, h3 { margin: 0; }
 
 /* ---------- Header ---------- */
 .header {
-  position: sticky; top: 0; z-index: 50;
-  height: var(--header-h);
-  background: rgba(255, 255, 255, .92);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px);
-  backdrop-filter: saturate(1.4) blur(10px);
+  /* Fixed + непрозорий фон. iOS 26 Safari і вбудовані браузери (Telegram, Instagram)
+     малюють сторінку під статус-баром і заливають цю смугу кольором лише fixed-шапки з непрозорим фоном,
+     що торкається верхнього краю. Sticky / напівпрозора шапка = контент просвічує над нею. */
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  height: calc(var(--header-h) + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+  background: var(--white);
   border-bottom: 1px solid var(--line);
+}
+.header::before { /* запас над шапкою на випадок «гумового» відскоку і рамок вбудованих браузерів */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 120px; background: var(--white);
 }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .header__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
@@ -449,7 +456,6 @@ h1, h2, h3 { margin: 0; }
   padding: 24px 22px 22px;
   box-shadow: var(--shadow);
 }
-.review__stars { color: var(--yellow); letter-spacing: 3px; font-size: 18px; margin-bottom: 10px; -webkit-text-stroke: .6px var(--ink); }
 .review p { margin: 0 0 18px; font-size: 16px; line-height: 1.55; }
 .review footer {
   margin-top: auto;
@@ -499,7 +505,7 @@ h1, h2, h3 { margin: 0; }
   margin: 0; cursor: pointer;
   font-size: 14px; font-weight: 500; line-height: 20px; color: var(--ink-2);
 }
-.consent__label input { flex: 0 0 18px; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
+.consent__label input { flex: 0 0 22px; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
 
 .hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
 
@@ -521,7 +527,7 @@ h1, h2, h3 { margin: 0; }
 .footer__inner { display: grid; gap: 22px; justify-items: start; }
 .footer__logo { height: 84px; width: auto; }
 .footer__links { display: grid; gap: 12px; }
-.footer__links a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px; }
+.footer__links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 700; font-size: 17px; }
 .footer__links a:hover { color: var(--yellow); }
 .footer svg { stroke: var(--yellow); width: 22px; height: 22px; }
 .footer svg .fill { fill: var(--yellow); stroke: none; }
@@ -534,13 +540,21 @@ h1, h2, h3 { margin: 0; }
   display: flex; align-items: center; justify-content: center;
   min-height: 54px;
   border-radius: 999px;
-  background: var(--yellow); color: var(--ink);
-  border: 2px solid var(--ink);
+  background: var(--ink); color: var(--white);
+  border: 2px solid var(--white); /* біла обводка, щоб кнопку було видно й на темних секціях */
+  box-shadow: 0 8px 24px rgba(17, 17, 17, .28);
   font-family: var(--font-body); font-weight: 800; text-transform: uppercase; font-size: 16px; letter-spacing: .03em;
   text-decoration: none;
   transition: transform .25s ease, opacity .25s ease;
 }
 .sticky-cta.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
+
+@media (max-width: 359px) {
+  .ptable col.c-format { width: 44%; }
+  .ptable tbody th { font-size: 14px; padding-left: 10px; overflow-wrap: anywhere; }
+  .ptable td { font-size: 17px; }
+  .ptable thead th { font-size: 10.5px; letter-spacing: 0; padding-left: 4px; padding-right: 4px; }
+}
 
 /* ================= ≥ 600px ================= */
 @media (min-width: 600px) {
