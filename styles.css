@@ -105,8 +105,21 @@ h1, h2, h3 { margin: 0; }
   border-bottom: 1px solid var(--line);
 }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.header__logo { display: block; }
-.header__logo img { height: 54px; width: auto; }
+.header__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.header__logo img { height: 54px; width: auto; flex: 0 0 auto; }
+.brand { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.brand__name {
+  font-family: var(--font-head); font-weight: 600;
+  font-size: 15px; line-height: 1.1; letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.brand__name b { font-weight: 900; }
+.brand__tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted); white-space: nowrap;
+}
+.brand__tag .dot { width: 8px; height: 8px; box-shadow: 0 0 0 2px rgba(255, 212, 35, .35); }
 .header__nav { display: none; }
 .header__cta { display: none; }
 
@@ -134,11 +147,6 @@ h1, h2, h3 { margin: 0; }
 .lead { font-size: 17px; color: var(--ink-2); max-width: 640px; margin: 0 0 24px; }
 .section--dark .lead { color: rgba(255, 255, 255, .78); }
 
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  margin: 0 0 18px;
-  font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
-}
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 3px rgba(255, 212, 35, .35); }
 
 /* ---------- Секції ---------- */
@@ -560,6 +568,8 @@ h1, h2, h3 { margin: 0; }
   .container { padding: 0 32px; }
   .section { padding: 104px 0; }
   .header__logo img { height: 64px; }
+  .header__logo { gap: 12px; }
+  .brand__name { font-size: 17px; }
   .header__nav { display: flex; gap: 28px; font-weight: 700; font-size: 15px; }
   .header__nav a { text-decoration: none; position: relative; }
   .header__nav a::after {
@@ -578,7 +588,7 @@ h1, h2, h3 { margin: 0; }
   .hero__text { grid-area: text; }
   .hero__media { grid-area: media; }
   .hero__actions { grid-area: actions; margin-top: 0; }
-  .hero__actions .btn { font-size: 13px; white-space: nowrap; padding-left: 22px; padding-right: 22px; }
+  .hero__actions .btn { width: 100%; font-size: 13px; padding-left: 22px; padding-right: 22px; }
   .hero__title { font-size: clamp(40px, 4.2vw, 54px); }
   .hero__media { max-width: none; }
 
