@@ -1,0 +1,15 @@
+# clasp: локальные настройки и токены
+.clasp.json
+.clasprc.json
+**/.clasp.json
+**/.clasprc.json
+
+# рабочие материалы, не для публикации
+ref/
+PROMPT.md
+.claude/
+
+# системное
+.DS_Store
+Thumbs.db
+node_modules/
