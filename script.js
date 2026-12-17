@@ -18,6 +18,9 @@ const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzWE0NDRKLMn_GP5qE-c
     }, { threshold: 0.05 });
     if (heroCta) io.observe(heroCta);
     if (formSection) io.observe(formSection);
+    // унизу сторінки кнопка ховається, щоб не перекривати футер
+    const footer = document.querySelector('.footer');
+    if (footer) io.observe(footer);
   }
 
   // Логотип у шапці — плавно на самий верх сторінки
@@ -84,10 +87,10 @@ const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzWE0NDRKLMn_GP5qE-c
     });
   }
 
-  /* ---------- Відгуки: точки для слайдера ---------- */
-  const slider = document.querySelector('[data-slider]');
-  const dotsWrap = document.querySelector('[data-dots]');
-  if (slider && dotsWrap) {
+  /* ---------- Слайдери (викладачі, галерея, відгуки): точки ---------- */
+  document.querySelectorAll('[data-slider]').forEach(function (slider) {
+    const dotsWrap = document.querySelector('[data-dots="' + slider.getAttribute('data-slider') + '"]');
+    if (!dotsWrap) return;
     const slides = slider.children;
     for (let i = 0; i < slides.length; i++) dotsWrap.appendChild(document.createElement('span'));
     const dots = dotsWrap.children;
@@ -104,7 +107,7 @@ const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzWE0NDRKLMn_GP5qE-c
     slider.addEventListener('scroll', function () { window.requestAnimationFrame(updateDots); }, { passive: true });
     window.addEventListener('resize', updateDots);
     updateDots();
-  }
+  });
 
   /* ---------- Форма ---------- */
   const form = document.getElementById('lead-form');
