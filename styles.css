@@ -542,7 +542,6 @@ h1, h2, h3 { margin: 0; }
   border-radius: 999px;
   background: var(--ink); color: var(--white);
   border: 2px solid var(--white); /* біла обводка, щоб кнопку було видно й на темних секціях */
-  box-shadow: 0 8px 24px rgba(17, 17, 17, .28);
   font-family: var(--font-body); font-weight: 800; text-transform: uppercase; font-size: 16px; letter-spacing: .03em;
   text-decoration: none;
   transition: transform .25s ease, opacity .25s ease;
