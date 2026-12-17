@@ -291,7 +291,6 @@ h1, h2, h3 { margin: 0; }
 .dots { display: flex; justify-content: center; gap: 8px; padding: 14px 0 0; }
 .dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(17, 17, 17, .2); transition: width .2s ease, background .2s ease; }
 .dots span.is-active { width: 22px; border-radius: 4px; background: var(--ink); }
-.section-cta { display: flex; justify-content: center; margin-top: 32px; }
 
 /* ---------- Викладачі ---------- */
 .teacher {
@@ -428,20 +427,17 @@ h1, h2, h3 { margin: 0; }
 .ptable tbody tr:last-child > * { border-bottom: 0; }
 .ptable thead th:first-child { text-align: left; padding-left: 14px; }
 
-.prices__extra { display: grid; gap: 12px; margin-top: 22px; }
+.prices__extra { display: grid; gap: 10px; margin-top: 18px; }
 .pcard {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 18px 20px;
-  border-radius: 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
   background: var(--paper);
   border: 1px solid var(--line);
-  font-weight: 700;
+  font-size: 15px; font-weight: 600;
 }
-.pcard strong { font-family: var(--font-head); font-size: 20px; white-space: nowrap; }
-.pcard--dark { background: var(--ink); color: var(--white); border-color: var(--ink); }
-.pcard--dark strong { color: var(--yellow); }
-.pcard--yellow { background: var(--yellow); border: 2px solid var(--ink); }
-.pcard--yellow strong { font-size: 15px; }
+.pcard strong { font-weight: 800; white-space: nowrap; }
+.ptable__founder th, .ptable__founder td { background: #fbf8ec; }
 
 /* ---------- Відгуки ---------- */
 .reviews > .review { flex-basis: 86%; }
@@ -544,8 +540,7 @@ h1, h2, h3 { margin: 0; }
   .why { gap: 14px; }
   .why__card { padding: 22px 20px; }
   .teachers > .teacher { flex-basis: 44%; }
-  .prices__extra { grid-template-columns: repeat(3, 1fr); }
-  .pcard { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+  .prices__extra { grid-template-columns: 1fr 1fr; }
   .gallery > .gallery__item { flex-basis: 40%; }
   .reviews > .review { flex-basis: 56%; }
   .hero__actions .btn { width: auto; }
@@ -614,7 +609,6 @@ h1, h2, h3 { margin: 0; }
   .ptable td { font-size: 26px; }
 
   .reviews { grid-template-columns: repeat(3, 1fr); align-items: start; }
-  .section-cta { margin-top: 44px; }
 
   .form-wrap { grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
   .form-intro { position: sticky; top: calc(var(--header-h) + 40px); }
