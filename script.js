@@ -20,6 +20,15 @@ const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzWE0NDRKLMn_GP5qE-c
     if (formSection) io.observe(formSection);
   }
 
+  // Логотип у шапці — плавно на самий верх сторінки
+  document.querySelectorAll('[data-top]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
+
   // Після переходу до форми — фокус на першому полі (без стрибка прокрутки)
   document.querySelectorAll('[data-scroll]').forEach(function (a) {
     a.addEventListener('click', function () {
