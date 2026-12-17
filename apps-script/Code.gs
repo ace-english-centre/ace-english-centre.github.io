@@ -5,8 +5,8 @@ const SPREADSHEET_ID = '10qyunNEJ9JzQ2NSeyDmtOEWwbhfAZHAr_uWd2naBPjI';
 const SHEET_NAME = 'Заявки з сайту';
 const NOTIFY_EMAIL = ''; // email для уведомлений о новой заявке, например 'name@gmail.com'. Пусто = без писем.
 
-const FIELDS = ['name', 'phone', 'comment', 'consent'];
-const HEADERS = ['Дата', "Ім'я", 'Телефон', 'Коментар', 'Згода'];
+const FIELDS = ['name', 'phone', 'comment'];
+const HEADERS = ['Дата', "Ім'я", 'Телефон', 'Коментар'];
 
 function doPost(e) {
   try {
