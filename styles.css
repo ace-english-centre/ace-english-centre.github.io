@@ -540,7 +540,6 @@ h1, h2, h3 { margin: 0; }
   border-radius: 999px;
   background: var(--yellow); color: var(--ink);
   border: 2px solid var(--ink);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, .22), 3px 3px 0 var(--ink);
   font-family: var(--font-head); font-weight: 800; text-transform: uppercase; font-size: 15px;
   text-decoration: none;
   transition: transform .25s ease, opacity .25s ease;
