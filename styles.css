@@ -1,8 +1,8 @@
 /* ACE Language Centre — лендинг. Mobile-first. */
 
 :root {
-  --yellow: #FDBB05;
-  --yellow-soft: #FFD84D;
+  --yellow: #FFD423; /* жовтий з логотипу — єдиний відтінок на сайті */
+  --yellow-soft: #FFDE55; /* лише для hover */
   --ink: #111111;
   --ink-2: #2a2a2a;
   --muted: #5d5d5d;
@@ -139,7 +139,7 @@ h1, h2, h3 { margin: 0; }
   margin: 0 0 18px;
   font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
 }
-.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 3px rgba(253, 187, 5, .3); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 3px rgba(255, 212, 35, .35); }
 
 /* ---------- Секції ---------- */
 .section { padding: 64px 0; }
@@ -166,7 +166,7 @@ h1, h2, h3 { margin: 0; }
   box-shadow: 0 6px 18px rgba(17, 17, 17, .07);
 }
 .chip--white { background: var(--white); }
-.chip--yellow { background: #FFD423; transform: rotate(-2deg); } /* жовтий з логотипу */
+.chip--yellow { background: var(--yellow); transform: rotate(-2deg); }
 .hero__actions { position: relative; z-index: 1; margin-top: 40px; display: flex; justify-content: center; }
 .hero__actions .btn { width: 100%; }
 
@@ -298,7 +298,7 @@ h1, h2, h3 { margin: 0; }
   width: max-content; max-width: 100%;
   margin: -24px auto 16px;
   padding: 10px 30px 8px;
-  background: var(--yellow-soft);
+  background: var(--yellow);
   font-family: var(--font-head); font-weight: 800; text-transform: uppercase;
   font-size: 22px; letter-spacing: .02em; line-height: 1.15;
   transform: rotate(-2deg);
@@ -480,7 +480,7 @@ h1, h2, h3 { margin: 0; }
   display: block; margin-bottom: 8px;
   font-weight: 800; font-size: 15px;
 }
-.req { color: #c98f00; }
+.req { color: #b8920a; }
 .opt { font-weight: 500; color: var(--muted); font-size: 13px; margin-left: 4px; }
 .field input[type="text"], .field input[type="tel"], .field textarea {
   width: 100%;
