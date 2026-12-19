@@ -274,3 +274,25 @@ const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzWE0NDRKLMn_GP5qE-c
       });
   });
 })();
+
+/* ---------- Відео в «Як проходять заняття»: грають лише на екрані, без звуку ---------- */
+(function () {
+  const videos = document.querySelectorAll('.online__video');
+  if (!videos.length) return;
+  // «Зменшити рух» у налаштуваннях телефона — лишаємо статичний кадр (poster)
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  const play = function (v) {
+    v.muted = true;
+    const p = v.play();
+    if (p && p.catch) p.catch(function () { /* iOS Low Power Mode тощо — лишається poster */ });
+  };
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) play(e.target);
+      else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  videos.forEach(function (v) { io.observe(v); });
+})();

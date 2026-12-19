@@ -265,7 +265,7 @@ h1, h2, h3 { margin: 0; }
 .online { display: grid; gap: 36px; }
 .online__media { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 480px; }
 .online__ph { border-radius: 20px; overflow: hidden; border: 3px solid var(--ink); background: #ddd; aspect-ratio: 3 / 4; }
-.online__ph img { width: 100%; height: 100%; object-fit: cover; }
+.online__ph img, .online__video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .online__ph--1 { transform: rotate(-2deg); }
 .online__ph--2 { transform: rotate(2deg) translateY(24px); }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -307,20 +307,40 @@ h1, h2, h3 { margin: 0; }
   padding: 14px 14px 22px;
   border: 1px solid var(--line);
 }
-/* Кадр лише з обличчям: у скріншотах нижче вшиті ім'я і тези */
+/* Фото вже обрізані однаково (3:4, очі на одній висоті) */
 .teacher__photo {
-  position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 16px;
-  background: #e6e5e1;
+  background: #d9d8d6;
 }
-.teacher__photo img {
-  position: absolute; left: -19%; top: -31%;
-  width: 138%; max-width: none; height: auto;
+.teacher__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* ---------- Адміністратор ---------- */
+.admin {
+  display: grid; grid-template-columns: 96px 1fr; grid-template-areas: "photo head" "text text";
+  gap: 14px 16px; align-items: center;
+  margin-top: 28px; padding: 16px;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 var(--ink);
 }
-/* у Марічки над головою вшитий хештег — кадр від маківки до плашки з ім'ям */
-.teacher__photo--marichka img { left: -23.1%; top: -39.1%; width: 146.25%; }
+.admin__photo { grid-area: photo; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; border: 2px solid var(--ink); background: #d9d8d6; }
+.admin__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.admin__head { grid-area: head; }
+.admin__kicker { margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.admin__name { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.2; }
+.admin__text { grid-area: text; margin: 0; line-height: 1.5; }
+@media (min-width: 768px) {
+  .admin {
+    grid-template-columns: 170px 1fr; grid-template-areas: "photo head" "photo text";
+    gap: 10px 28px; align-content: center; padding: 24px 28px; max-width: 760px; margin: 36px auto 0;
+  }
+  .admin__head { align-self: end; }
+  .admin__text { align-self: start; }
+  .admin__name { font-size: 24px; }
+}
+
 .tape {
   position: relative;
   display: block;
@@ -616,7 +636,9 @@ h1, h2, h3 { margin: 0; }
     max-width: 1180px; margin: 0 auto; padding: 4px 32px 0;
   }
   .dots { display: none; }
-  .teachers { grid-template-columns: repeat(4, 1fr); }
+  .teachers { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .teacher { padding: 12px 12px 20px; }
+  .teacher__list { font-size: 14px; }
   .tape { font-size: 19px; }
 
   .gallery { grid-template-columns: repeat(4, 1fr); gap: 18px; }
