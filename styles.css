@@ -157,12 +157,12 @@ h1, h2, h3 { margin: 0; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 3px rgba(255, 212, 35, .35); }
 
 /* ---------- Секції ---------- */
-.section { padding: 64px 0; }
+.section { padding: 44px 0; }
 .section--dark { background: var(--ink); color: var(--white); }
 .section--yellow { background: var(--yellow); }
 
 /* ---------- Hero ---------- */
-.hero { padding: 28px 0 56px; overflow: hidden; }
+.hero { padding: 20px 0 40px; overflow: hidden; }
 .hero__grid { display: grid; gap: 32px; }
 .hero__title {
   display: flex; flex-wrap: wrap; gap: 8px 8px;
@@ -303,32 +303,6 @@ h1, h2, h3 { margin: 0; }
   background: #d9d8d6;
 }
 .teacher__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* ---------- Адміністратор ---------- */
-.admin {
-  display: grid; grid-template-columns: 96px 1fr; grid-template-areas: "photo head" "text text";
-  gap: 14px 16px; align-items: center;
-  margin-top: 28px; padding: 16px;
-  background: var(--yellow);
-  border: 3px solid var(--ink);
-  border-radius: 22px;
-  box-shadow: 6px 6px 0 var(--ink);
-}
-.admin__photo { grid-area: photo; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; border: 2px solid var(--ink); background: #d9d8d6; }
-.admin__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.admin__head { grid-area: head; }
-.admin__kicker { margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-.admin__name { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.2; }
-.admin__text { grid-area: text; margin: 0; line-height: 1.5; }
-@media (min-width: 768px) {
-  .admin {
-    grid-template-columns: 170px 1fr; grid-template-areas: "photo head" "photo text";
-    gap: 10px 28px; align-content: center; padding: 24px 28px; max-width: 760px; margin: 36px auto 0;
-  }
-  .admin__head { align-self: end; }
-  .admin__text { align-self: start; }
-  .admin__name { font-size: 24px; }
-}
-
 .tape {
   position: relative;
   display: block;
@@ -341,6 +315,11 @@ h1, h2, h3 { margin: 0; }
   transform: rotate(-2deg);
   /* рвані краї скотчу */
   clip-path: polygon(0 6%, 3% 0, 97% 4%, 100% 0, 98% 22%, 100% 42%, 97% 60%, 100% 80%, 98% 100%, 3% 96%, 0 100%, 2% 78%, 0 58%, 3% 38%, 0 20%);
+}
+.tape__role {
+  display: block; margin-top: 4px;
+  font-family: var(--font-body); font-weight: 700; text-transform: none;
+  font-size: 13px; letter-spacing: 0; line-height: 1.2;
 }
 .tape::after { /* легкий блиск плівки */
   content: ""; position: absolute; inset: 0;
@@ -532,7 +511,7 @@ h1, h2, h3 { margin: 0; }
 .btn--outline svg .fill { fill: var(--ink); stroke: none; }
 
 /* ---------- Футер ---------- */
-.footer { background: var(--ink); color: var(--white); padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.08); }
+.footer { background: var(--ink); color: var(--white); padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.08); }
 .footer__inner { display: grid; gap: 22px; justify-items: start; }
 .footer__logo { height: 84px; width: auto; }
 .footer__links { display: grid; gap: 12px; }
@@ -581,7 +560,7 @@ h1, h2, h3 { margin: 0; }
 @media (min-width: 960px) {
   :root { --header-h: 76px; }
   .container { padding: 0 32px; }
-  .section { padding: 104px 0; }
+  .section { padding: 80px 0; }
   .header__logo img { height: 64px; }
   .header__logo { gap: 12px; }
   .brand__name { font-size: 17px; }
@@ -594,7 +573,7 @@ h1, h2, h3 { margin: 0; }
   .header__nav a:hover::after { transform: scaleX(1); }
   .header__cta { display: inline-flex; }
 
-  .hero { padding: 64px 0 104px; }
+  .hero { padding: 44px 0 80px; }
   .hero__grid {
     grid-template-columns: 1.15fr .85fr;
     grid-template-areas: "text media" "text actions";
@@ -616,7 +595,7 @@ h1, h2, h3 { margin: 0; }
   .dirs { grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
 
   .online { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
-  .online__media { max-width: none; }
+  .online__media { max-width: none; align-self: end; padding-bottom: 24px; }
 
   .slider {
     display: grid; gap: 20px;
@@ -624,7 +603,7 @@ h1, h2, h3 { margin: 0; }
     max-width: 1180px; margin: 0 auto; padding: 4px 32px 0;
   }
   .dots { display: none; }
-  .teachers { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .teachers { grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 980px; }
   .teacher { padding: 12px 12px 20px; }
   .teacher__list { font-size: 14px; }
   .tape { font-size: 19px; }
@@ -645,7 +624,7 @@ h1, h2, h3 { margin: 0; }
   .form-intro { position: sticky; top: calc(var(--header-h) + 40px); }
   .form { padding: 36px 34px; }
 
-  .footer { padding-bottom: 40px; }
+  .footer { padding-bottom: 28px; }
   .footer__inner { grid-template-columns: auto 1fr auto; align-items: center; }
   .footer__links { grid-auto-flow: column; justify-content: center; gap: 32px; }
 
@@ -655,4 +634,12 @@ h1, h2, h3 { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+/* ================= ≥ 1200px: 6 карток в один ряд ================= */
+@media (min-width: 1200px) {
+  .teachers { grid-template-columns: repeat(6, 1fr); gap: 14px; max-width: 1280px; }
+  .teachers .tape { font-size: 16px; padding: 9px 20px 7px; }
+  .teachers .tape__role { font-size: 12px; }
+  .teacher__list { font-size: 13.5px; }
 }
