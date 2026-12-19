@@ -157,12 +157,12 @@ h1, h2, h3 { margin: 0; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 3px rgba(255, 212, 35, .35); }
 
 /* ---------- Секції ---------- */
-.section { padding: 44px 0; }
+.section { padding: 36px 0; }
 .section--dark { background: var(--ink); color: var(--white); }
 .section--yellow { background: var(--yellow); }
 
 /* ---------- Hero ---------- */
-.hero { padding: 20px 0 40px; overflow: hidden; }
+.hero { padding: 16px 0 32px; overflow: hidden; }
 .hero__grid { display: grid; gap: 32px; }
 .hero__title {
   display: flex; flex-wrap: wrap; gap: 8px 8px;
@@ -295,6 +295,7 @@ h1, h2, h3 { margin: 0; }
   padding: 14px 14px 22px;
   border: 1px solid var(--line);
 }
+.paper .teacher { background: var(--white); }
 /* Фото вже обрізані однаково (3:4, очі на одній висоті) */
 .teacher__photo {
   aspect-ratio: 3 / 4;
@@ -560,7 +561,7 @@ h1, h2, h3 { margin: 0; }
 @media (min-width: 960px) {
   :root { --header-h: 76px; }
   .container { padding: 0 32px; }
-  .section { padding: 80px 0; }
+  .section { padding: 60px 0; }
   .header__logo img { height: 64px; }
   .header__logo { gap: 12px; }
   .brand__name { font-size: 17px; }
@@ -573,7 +574,7 @@ h1, h2, h3 { margin: 0; }
   .header__nav a:hover::after { transform: scaleX(1); }
   .header__cta { display: inline-flex; }
 
-  .hero { padding: 44px 0 80px; }
+  .hero { padding: 32px 0 60px; }
   .hero__grid {
     grid-template-columns: 1.15fr .85fr;
     grid-template-areas: "text media" "text actions";
