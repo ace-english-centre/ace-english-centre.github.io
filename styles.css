@@ -116,8 +116,8 @@ h1, h2, h3 { margin: 0; }
 .header__logo img { height: 54px; width: auto; flex: 0 0 auto; }
 .brand { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .brand__name {
-  font-family: var(--font-head); font-weight: 600;
-  font-size: 15px; line-height: 1.1; letter-spacing: -.01em;
+  font-family: "Montserrat", var(--font-body); font-weight: 700;
+  font-size: 15.5px; line-height: 1.1; letter-spacing: -.01em;
   white-space: nowrap;
 }
 .brand__name b { font-weight: 900; }
@@ -564,7 +564,7 @@ h1, h2, h3 { margin: 0; }
   .section { padding: 60px 0; }
   .header__logo img { height: 64px; }
   .header__logo { gap: 12px; }
-  .brand__name { font-size: 17px; }
+  .brand__name { font-size: 17.5px; }
   .header__nav { display: flex; gap: 28px; font-weight: 700; font-size: 15px; }
   .header__nav a { text-decoration: none; position: relative; }
   .header__nav a::after {
