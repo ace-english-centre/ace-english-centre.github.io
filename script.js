@@ -264,7 +264,7 @@ const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzWE0NDRKLMn_GP5qE-c
         }, COOLDOWN_MS);
       })
       .catch(function () {
-        setStatus('err', 'Не вдалося надіслати заявку. Перевірте інтернет і спробуйте ще раз або напишіть нам в Instagram @ace_english_course чи зателефонуйте: +380 68 671 30 66.');
+        setStatus('err', 'Не вдалося надіслати заявку. Перевірте інтернет і спробуйте ще раз або напишіть нам в Instagram @ace_english_centre чи зателефонуйте: +380 68 671 30 66.');
         submitBtn.disabled = false;
         submitBtn.textContent = SUBMIT_TEXT;
       })

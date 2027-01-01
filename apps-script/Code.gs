@@ -1,4 +1,4 @@
-// ACE Language Centre — приём заявок с лендинга в Google Таблицу.
+// ACE English Centre — приём заявок с лендинга в Google Таблицу.
 // Пишет в отдельную вкладку, месячные вкладки с пробными не трогает.
 
 const SPREADSHEET_ID = '10qyunNEJ9JzQ2NSeyDmtOEWwbhfAZHAr_uWd2naBPjI';
